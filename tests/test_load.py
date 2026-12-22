@@ -1,4 +1,6 @@
 from contextlib import contextmanager
+
+from src import config
 from src import load
 
 class FakeCursor:
@@ -40,13 +42,16 @@ def test_load_raw_pages_insert_each_page(monkeypatch):
 
     monkeypatch.setattr(load, "get_connection", fake_get_connection)
 
+    monkeypatch.setattr(config, "DB_SCHEMA", "test")
+    monkeypatch.setattr(config, "DB_TABLE", "test_table")
+
     # Raw pages to be loaded into the database
     raw_pages = [
         {"count": 100, "results": [{"id": 1}]},
         {"count": 100, "results": [{"id": 2}]},
     ]
 
-    load.load_raw_pages(raw_pages)
+    load.load_raw_pages(raw_pages, config.DB_SCHEMA, config.DB_TABLE)
 
     # Assert that the correct number of queries were executed and that the data matches the raw pages
     assert len(cursor.executed_queries) == 2

@@ -3,7 +3,7 @@ from psycopg2 import sql
 import logging
 from contextlib import contextmanager
 
-from .config import APP_ID, APP_KEY, DB_CONFIG, DB_SCHEMA, DB_TABLE, LOGGING_ROOT, SQL_DIR
+from .config import APP_ID, APP_KEY, DB_CONFIG, LOGGING_ROOT, SQL_DIR
 
 logger = logging.getLogger(f"{LOGGING_ROOT}.database")
 

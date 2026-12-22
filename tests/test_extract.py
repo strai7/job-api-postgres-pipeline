@@ -16,7 +16,7 @@ def test_build_request_returns_expected_url_and_params(monkeypatch):
         "app_id": "test_id",
         "app_key": "test_key",
         "results_per_page": 50,
-        "what": "junior data engineer"
+        "what": "data engineer"
     }
 
 @pytest.mark.parametrize("page", [-1, 0, "a", None])
