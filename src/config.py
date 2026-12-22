@@ -7,7 +7,7 @@ load_dotenv()
 # Configuration settings for the job API Postgres pipeline
 BASE_URL = "https://api.adzuna.com/v1/api"
 SEARCH_URL = "/jobs/gb/search/"
-QUERY = "junior data engineer"
+QUERY = "data engineer"
 RESULTS_PER_PAGE = 50
 
 # Environment variables for Adzuna API credentials
