@@ -83,5 +83,5 @@ def validate_prerequisites():
     print("Prerequisite configurations validated successfully.")
 
     print(f"Validating existence of required SQL files in directory: {ORC_SQL_DIR}")
-    validate_sql_files(TRANSFORMATION_FILES)
+    validate_sql_files(sql_files)
     print("Required SQL files validated successfully.")
