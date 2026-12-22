@@ -17,6 +17,7 @@ with DAG(
     schedule="55 10 * * *",
     catchup=False,
     render_template_as_native_obj=True,
+    max_active_runs=1
 ) as dag:
 
     validate = PythonOperator(
